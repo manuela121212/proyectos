@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descarga de Archivos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        table {
+            width: 50%;
+            margin: auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            background-color:rgb(136, 119, 224);
+        }
+        #mensaje {
+            color: green;
+            margin-top: 20px;
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+    <h2>Lista de Archivos</h2>
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Descargar</th>
+            <th>Eliminar</th>
+        </tr>
+        {% for archivo in lista_archivos %}
+        <tr>
+            <td>{{ archivo.nombre }}</td>
+            <td><button onclick="descargarArchivo('{{ archivo.nombre }}')">Descargar</button></td>
+
+            <td><button onclick="eliminarArchivo('{{ archivo.nombre}}')">Eliminar</button></td>
+        </tr>
+        
+        {% endfor %}
+    </table>
+    <p id="mensaje_d">Descarga completada</p>
+
+    <script>
+        function descargarArchivo(nombre) {
+            let link = document.createElement('a');
+            link.href = `http://localhost:5001/download/${nombre}`;
+            link.download = nombre;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            document.getElementById("mensaje").style.display = "block";
+            setTimeout(() => {
+                document.getElementById("mensaje").style.display = "none";
+            }, 3000);
+        }
+
+        async function eliminarArchivo(nombre){
+            fetch(`http://localhost:5001/delete/${nombre}`, {method:'DELETE'})
+            .then(response => response.json())
+            .then(data => console.log(data))
+            .catch(error => console.error(error))
+        }
+        
+    
+    </script>
+</body>
+</html>
+

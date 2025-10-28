@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descarga de Archivos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        table {
+            width: 50%;
+            margin: auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            background-color:rgb(136, 119, 224);
+        }
+        #mensaje {
+            color: green;
+            margin-top: 20px;
+            display: none;
+        }
+        input {
+            padding: 5px;
+            width: 150px;
+        }
+        button {
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <h2>Lista de Archivos</h2>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% if mensajes %}
+        {% for categoria, mensaje in mensajes %}
+            {% if categoria == 'success' %}
+                <p style="color: green;">{{ mensaje }}</p>
+            {% else %}
+                <p style="color: red;">{{ mensaje }}</p>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Descargar</th>
+            <th>Eliminar</th>
+            <th>Actualizar</th>
+            
+        </tr>
+        {% for archivo in lista_archivos %}
+        <tr>
+            <td>{{ archivo.nombre }}</td>
+            <td><button onclick="descargarArchivo('{{ archivo.nombre }}')">Descargar</button></td>
+            
+            <td>
+                <form action="/eliminar/{{ archivo.nombre }}" method="POST" onsubmit="return confirmarEliminacion()">
+                    <button type="submit" style="background-color: rgb(233, 249, 57); color: rgb(0, 0, 0);">Eliminar</button>
+                </form>
+            </td>
+
+            <td>
+                <form action="/actualizar/{{ archivo.nombre }}" method="POST">
+                    <label for="i"> Ingresa el nuevo nombre: </label>
+                    <input type="text" id="i" name="nuevo_nombre">
+                    <button type="submit" style="background-color: rgb(233, 249, 57); color: rgb(0, 0, 0);">Actualizar</button>
+                </form>
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+    <p id="mensaje">Descarga completada</p>
+
+    <script>
+        function descargarArchivo(nombre) {
+            let link = document.createElement('a');
+            link.href = `http://localhost:5001/download/${nombre}`;
+            link.download = nombre;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            document.getElementById("mensaje").style.display = "block";
+            setTimeout(() => {
+                document.getElementById("mensaje").style.display = "none";
+            }, 3000);
+        }
+
+        function confirmarEliminacion() {
+            return confirm("¿Estás seguro de que deseas eliminar este archivo?");
+        }
+
+
+
+    </script>
+</body>
+</html>
+

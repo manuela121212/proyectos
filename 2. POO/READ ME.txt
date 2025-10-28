@@ -1,0 +1,5 @@
+Sistema de gestión de tareas
+
+Aplicación que permite al usuario crear, gestionar y guardar tareas pendientes por medio de una interfaz gráfica. El usuario puede cerrar la aplicación en cualquier momento, pero al volver a abrirla, se pueden recuperar las tareas pendientes exactamente como estaban antes de cerrar la aplicación. 
+
+Las tareas ingresadas en la interfaz se deben guardar en una base de datos para tener un respaldo de los datos.

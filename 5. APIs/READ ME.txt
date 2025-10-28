@@ -1,0 +1,5 @@
+Aplicación para registrar interacciones, cargar, actualizar y eliminar archivos pdf por medio de APIs y bases de datos.
+
+Componentes:
+- API principal: actúa como intermediario entre el front end y la api externa, al mismo tiempo que gestiona los archivos pdf y actualiza la base de datos.
+- API externa: no maneja directamente los archivos pdf, pero está conectada a la API principal para realizar cualquier acción que se requiera.
